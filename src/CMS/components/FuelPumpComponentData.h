@@ -1,0 +1,13 @@
+#ifndef DL_COMPONENT_MANAGEMENT_SYSTEM_FUELPUMPCOMPONENTDATA_H
+#define DL_COMPONENT_MANAGEMENT_SYSTEM_FUELPUMPCOMPONENTDATA_H
+
+#include "ComponentData.h"
+
+class FuelPumpData : public ComponentData {
+public:
+    
+private:
+    
+};
+
+#endif // DL_COMPONENT_MANAGEMENT_SYSTEM_FUELPUMPCOMPONENTDATA_H

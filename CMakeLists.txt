@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(RAYLIB_TEMPLATE)
+project(COMPONENT_MANAGEMENT_SYSTEM)
 set(CMAKE_CXX_STANDARD 23)
 # Toggle to set whether this is a prod build (ON) or debug (OFF)
 set(PRODUCTION_BUILD OFF CACHE BOOL "Make this a production build" FORCE)
@@ -36,6 +36,8 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build Raylib as a static library" FORCE)
 # -- Add Libraries --
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/raylib-6.0)
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/rlImGui-Raylib_6_0)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/googletest)
+
 
 # AS imgui has no cmake, it must be compiled and statically linked manually
 set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/imgui-1.92.7")
@@ -67,7 +69,10 @@ add_executable(${CMAKE_PROJECT_NAME}
 
 # -- Include headers --
 #Path for include headers
-target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/")
+target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC 
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/"
+)
 
 
 ####################################
