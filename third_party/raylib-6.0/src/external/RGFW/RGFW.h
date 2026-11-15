@@ -10464,7 +10464,7 @@ void* RGFW_window_getHDC(RGFW_window* win) { return win->src.hdc; }
 #ifdef RGFW_OPENGL
 RGFWDEF void RGFW_win32_loadOpenGLFuncs(HWND dummyWin);
 
-typedef HRESULT (APIENTRY* PFNWGLCHOOSEPIXELFORMATARBPROC)(HDC hdc, const int* piAttribIList, const FLOAT* pfAttribFList, UINT nMaxFormats, int* piFormats, UINT* nNumFormats);
+typedef HRESULT (APIENTRY* PFNWGLCHOOSEPIXELFORMATARBPROC)(HDC hdc, const int* piAttribIList, const FLOAT* pfAttribFList, UINT mMaxFormats, int* piFormats, UINT* nNumFormats);
 PFNWGLCHOOSEPIXELFORMATARBPROC wglChoosePixelFormatARB = NULL;
 
 typedef BOOL(APIENTRY* PFNWGLSWAPINTERVALEXTPROC)(int interval);

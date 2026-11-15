@@ -1,19 +1,19 @@
 #ifndef DL_COMPONENT_MANAGEMENT_SYSTEM_ALERT_H
 #define DL_COMPONENT_MANAGEMENT_SYSTEM_ALERT_H
 
-#include "CMS/checking_strategy/CheckOutcome.h"
-#include <memory>
+#include "AlertData.h"
 
 class Alert {
 public:
-    Alert() = default;
     virtual ~Alert() = default;
-    // Emits an alert if ShouldEmit returns true
-    virtual void EmitMaintenanceAlert(CheckOutcome*) = 0;
-protected:
-    // Determines if this type of alert should be 
-    // used given the contents of checkoutcome
-    virtual bool ShouldEmit(CheckOutcome*);
-};
+    virtual void EmitMaintenanceAlert(const AlertData&) = 0;
 
+#if PRODUCTION_BUILD == 0
+    bool alertSent {false};
+    int alertCount {0};
+#endif
+
+protected:
+    virtual bool ShouldEmit(const AlertData&) = 0;
+};
 #endif // DL_COMPONENT_MANAGEMENT_SYSTEM_ALERT_H

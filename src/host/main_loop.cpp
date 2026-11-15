@@ -1,3 +1,4 @@
+#include "CMS/ComponentMonitor.h"
 #include "CMS/alerts/PopupAlert.h"
 #include "imgui/dl_imgui.h"
 #include "raylib.h"
@@ -30,11 +31,12 @@ int main ()
     std::signal(SIGHUP, onTerminationSignalReceived);
 #endif
     DL_ImGui::InitImGui();
+    ComponentMonitor monitor{};
     while (!WindowShouldClose() && !PROCESSQUIT)
     {
         BeginDrawing();
         ClearBackground(BLACK);
-
+        monitor.Update(GetFrameTime());
         DL_ImGui::DrawImGui();
 
         EndDrawing();
