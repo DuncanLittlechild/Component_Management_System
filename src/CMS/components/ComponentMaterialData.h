@@ -6,14 +6,30 @@
 Interface used to store material data for each component
 */
 struct ComponentMaterialData {
+    ComponentMaterialData() = delete;
+    constexpr ComponentMaterialData(
+        StressPressureMap g_levelToPa,
+        StressCycleMap g_maxCycles,
+        double g_criticalCrackSizeMm,
+        double g_minCrackSizeMm,
+        double g_c,
+        double g_m
+    )
+        : levelToPa{std::move(g_levelToPa)}
+        , maxCycles{g_maxCycles}
+        , criticalCrackSizeMm{g_criticalCrackSizeMm}
+        , minCrackSizeMm{g_minCrackSizeMm}
+        , c{g_c}
+        , m {g_m}
+    {}
     // StressStrategy
-    StressPressureMap levelToPa;
-    StressCycleMap maxCycles;
+    const StressPressureMap levelToPa;
+    const StressCycleMap maxCycles;
     // CrackStrategy
-    double criticalCrackSizeMm;
-    double minCrackSizeMm;
-    double c;
-    double m;
+    const double criticalCrackSizeMm;
+    const double minCrackSizeMm;
+    const double c;
+    const double m;
 };
 
 

@@ -1,11 +1,9 @@
 #ifndef DL_COMPONENT_MANAGEMENT_SYSTEM_CHECKINGSTRATEGY_H
 #define DL_COMPONENT_MANAGEMENT_SYSTEM_CHECKINGSTRATEGY_H
-#include "CMS/alerts/AlertManager.h"
+#include "../recorders/AlertMediator.h"
 #include "CMS/checking_strategy/MaintenancePriority.h"
 #include "CMS/components/ComponentMaterialData.h"
-#include "../event_recorder/EventRecorder.h"
-#include <vector>
-#include <memory>
+#include "../recorders/EventMediator.h"
 #include <array>
 /*
 Uses a particular strategy to check if maintenance is needed.
@@ -21,11 +19,10 @@ public:
     // Initialises all variables needed for a particular strategy to work
     virtual void PopulateMaterialDataFields(const ComponentMaterialData&) = 0;
 
-    void SetDamageFactor(double dFac) { damageFactor = dFac; }
     double GetDamageFactor() { return damageFactor; }
 
-    void SetAlertRecorder(AlertRecorder* aRec) { alertRecorder = aRec; }
-    AlertRecorder* GetAlertRecorder() { return alertRecorder; }
+    void SetAlertMediator(AlertMediator* aRec) { alertMediator = aRec; }
+    AlertMediator* GetAlertMediator() { return alertMediator; }
 
     void SetMaintenanceThreshold(const std::array<double, MaintenancePriority::PRIORITY_COUNT>& mThresh) { maintenanceThreshold = &mThresh; }
     const std::array<double, MaintenancePriority::PRIORITY_COUNT>& GetMaintenanceThreshold() { return *maintenanceThreshold; }
@@ -33,9 +30,12 @@ public:
     // Uses MaintenanceThreshold to get the maintenance priority given a specific damage factor
     MaintenancePriority::Type GetPriorityFromDFactor(double dFactor);
 
+protected:
+    void SetDamageFactor(double dFac) { damageFactor = dFac; }
+
 private:
     double damageFactor{0.0};
-    AlertRecorder* alertRecorder{nullptr};
+    AlertMediator* alertMediator{nullptr};
     const std::array<double, MaintenancePriority::PRIORITY_COUNT>* maintenanceThreshold {nullptr};
 };
 

@@ -7,14 +7,6 @@
 #include "AlertData.h"
 #include "CMS/alerts/AlertData.h"
 
-class AlertRecorder {
-public:
-    void                    RecordAlert(const AlertData& data)  { alertQueue.push_back(data); }
-    std::deque<AlertData>&  GetAlertQueue()                     { return alertQueue; }
-private:
-    std::deque<AlertData> alertQueue{};
-};
-
 class AlertManager {
 public:
     AlertManager(std::vector<std::unique_ptr<Alert>>& g_alerts)
@@ -25,9 +17,11 @@ public:
     // alert container to own the list of alert types.
     static std::unique_ptr<AlertManager> Factory();
 
+    std::vector<std::unique_ptr<Alert>>& GetAlerts() { return alerts; }
+
     // Iterates over alert queue and sends them to the appropriate 
     // alerts
-    void ProcessAlertData(AlertRecorder&);
+    void ProcessAlertData(const AlertData&);
 
 private:
     std::vector<std::unique_ptr<Alert>> alerts{};

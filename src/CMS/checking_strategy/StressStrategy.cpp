@@ -4,7 +4,7 @@
 #include "CMS/checking_strategy/MaintenancePriority.h"
 #include "CMS/components/ComponentID.h"
 #include "CMS/components/ComponentMaterialData.h"
-#include "../event_recorder/EventRecorder.h"
+#include "../recorders/EventMediator.h"
 #include "StressLevel.h"
 #include <memory>
 #include <sstream>
@@ -12,6 +12,9 @@
 
 void StressStrategy::AddStressCycle(const CycleEventData& sEvent)
 {
+    // Checks for boundary and impossible conditions
+    if(sEvent.stressMax < 0.0 || sEvent.stressMin < 0.0 || sEvent.stressMax < sEvent.stressMin)
+        return;
     StressLevel::Type prevLvl{StressLevel::MIN_STRESSLEVEL};
     StressLevel::Type currentLvl{};
     bool stressAssigned {false};
@@ -24,6 +27,8 @@ void StressStrategy::AddStressCycle(const CycleEventData& sEvent)
             currentLvl = prevLvl;
             break;
         }
+        // Updates prevLvl
+        prevLvl = currentLvl;
     }
     if(!stressAssigned)
     {
@@ -39,9 +44,9 @@ void StressStrategy::AddStressCycle(const CycleEventData& sEvent)
     }
     SetDamageFactor(newDamage);
 
-    if(newDamage >= GetMaintenanceThreshold()[MaintenancePriority::PRIORITY_MIN] && GetAlertRecorder())
+    if(newDamage >= GetMaintenanceThreshold()[MaintenancePriority::PRIORITY_MIN] && GetAlertMediator())
     {
-        GetAlertRecorder()->RecordAlert({GetPriorityFromDFactor(newDamage), sEvent.source});
+        GetAlertMediator()->RecordAlert({GetPriorityFromDFactor(newDamage), sEvent.source});
         
     }
 }

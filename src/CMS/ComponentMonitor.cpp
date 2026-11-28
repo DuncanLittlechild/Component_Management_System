@@ -6,5 +6,4 @@ void ComponentMonitor::Update(float s)
     {
         components[i]->Update(s);
     }
-    alertManager->ProcessAlertData(*alertRecorder.get());
 }

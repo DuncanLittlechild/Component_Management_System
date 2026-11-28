@@ -3,7 +3,7 @@
 
 #include "CMS/checking_strategy/CheckingStrategy.h"
 #include "CMS/components/ComponentMaterialData.h"
-#include "../event_recorder/EventRecorder.h"
+#include "../recorders/EventMediator.h"
 #include "ComponentData.h"
 // Material and specific data for landing gear component
 // TODO: change these to more accurately model the actual landing 
@@ -11,24 +11,24 @@
 namespace LandingGear {
     // Material data for maintenance alerts
     constexpr ComponentMaterialData materialData {
-        .levelToPa = {{
+        {{
             1.0, // MIN
             2.0, // LOW
             3.0, // MED
             4.0, // HIGH
             5.0  // CRITICAL
         }},
-        .maxCycles = {{
+        {{
             16, // MIN
             8,  // LOW
             4,  // MED
             2,  // HIGH
             1    // CRITICAL
         }},
-        .criticalCrackSizeMm = 8.0,
-        .minCrackSizeMm = 1.0,
-        .c = 1.0,
-        .m = 1.0
+        8.0,
+        1.0,
+        1.0,
+        1.0
     };
     
     class Data : public ComponentData {
@@ -37,6 +37,20 @@ namespace LandingGear {
         {
             SetMaterialData(&materialData);
         }
+        enum State {
+            DOWN,
+            UP,
+            RETRACTING,
+            EXTENDING,
+            STATE_COUNT
+        }; 
+
+        static constexpr std::array<std::string, STATE_COUNT> STATESTRINGS {{
+            "DOWN",
+            "UP",
+            "RETRACTING",
+            "EXTENDING"
+        }};
         bool TryExtend();
         bool TryRetract();
 
@@ -44,15 +58,17 @@ namespace LandingGear {
         
         void SetWeightOnWheels(bool w) { weightOnWheels = w; }
 
-        const std::string GetName() override { return "Landing Gear"; }
+        State GetState() { return state; }
+    #if PRODUCTION_BUILD == 0
+        void SetState(State st) { state = st; }
+    #endif
+
+        float GetTransitProgress() { return transitProgress; }
+
+        const std::string& GetName() override { return "Landing Gear"; }
 
     private:
-        enum State {
-            DOWN,
-            UP,
-            RETRACTING,
-            EXTENDING
-        } state{DOWN};
+        State state{DOWN};
 
         float transitProgress{0.0f};
         bool weightOnWheels{false};

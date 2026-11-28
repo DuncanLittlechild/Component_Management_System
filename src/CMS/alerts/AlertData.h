@@ -17,8 +17,8 @@ public:
         : priority{g_priority}
         , message{[&name, &g_priority]()-> std::string{
             std::stringstream messageStream;
-            messageStream << "Alert! " << name << " needs maintenance. Priority: "
-            << MAINTENANCEPRIORITYSTRINGS[g_priority] << ".\n";
+            messageStream << "Alert! " << name << " needs maintenance. Priority: ";
+            messageStream << MAINTENANCEPRIORITYSTRINGS[g_priority] << ".\n";
             return messageStream.str();
         }()}
 

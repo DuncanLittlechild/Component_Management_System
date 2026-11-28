@@ -5,7 +5,7 @@
 class PopupAlert : public Alert {
 public:
     PopupAlert() = default;
-    void EmitMaintenanceAlert(const AlertData&) override;
+    void ForwardMaintenanceAlert(const AlertData&) override;
 private:
     bool ShouldEmit(const AlertData&) override;
 };

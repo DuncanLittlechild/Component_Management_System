@@ -1,7 +1,7 @@
 #include "CrackStrategy.h"
 #include "CMS/checking_strategy/MaintenancePriority.h"
 #include "CMS/components/ComponentMaterialData.h"
-#include "../event_recorder/EventRecorder.h"
+#include "../recorders/EventMediator.h"
 
 
 void CrackStrategy::AddCrack(double geometryFactor, double lengthMm)
@@ -29,7 +29,7 @@ void CrackStrategy::AddStressCycle(const CycleEventData& sEvent)
     SetDamageFactor(newMaxDamage);
 
     // If some crack size shows that maintenance is needed, find the highest priority of all cracks that require some maintenance
-    if(!maintenanceNeeded.empty() && GetAlertRecorder())
+    if(!maintenanceNeeded.empty() && GetAlertMediator())
     {
         MaintenancePriority::Type maxPriority{MaintenancePriority::PRIORITY_MIN};
         for(auto& dFactor : maintenanceNeeded)
@@ -41,7 +41,7 @@ void CrackStrategy::AddStressCycle(const CycleEventData& sEvent)
             }
         }
 
-        GetAlertRecorder()->RecordAlert({maxPriority, sEvent.source});
+        GetAlertMediator()->RecordAlert({maxPriority, sEvent.source});
     }
 }
 

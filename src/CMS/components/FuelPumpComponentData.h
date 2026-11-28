@@ -9,24 +9,24 @@
 namespace FuelPump {
     // Material data for maintenance alerts
     constexpr ComponentMaterialData materialData {
-        .levelToPa = {{
+        {{
             1.0, // MIN
             2.0, // LOW
             3.0, // MED
             4.0, // HIGH
             5.0  // CRITICAL
         }},
-        .maxCycles = {{
+        {{
             16, // MIN
             8,  // LOW
             4,  // MED
             2,  // HIGH
             1    // CRITICAL
         }},
-        .criticalCrackSizeMm = 8.0,
-        .minCrackSizeMm = 1.0,
-        .c = 1.0,
-        .m = 1.0
+        8.0,
+        1.0,
+        1.0,
+        1.0
     };
 
     class Data : public ComponentData {
@@ -38,8 +38,11 @@ namespace FuelPump {
         void Update(float s) override;
 
         void SetOn(bool on) { isOn = on; }
+        bool GetOn() { return isOn; }
 
-        const std::string GetName() override { return "Fuel Pump"; }
+        float GetOutputPressure() { return outputPressure; }
+
+        const std::string& GetName() override { return "Fuel Pump"; }
 
     private:
         enum State {

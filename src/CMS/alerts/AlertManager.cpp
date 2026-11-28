@@ -15,16 +15,10 @@ std::unique_ptr<AlertManager> AlertManager::Factory()
     return std::make_unique<AlertManager>(alerts);
 }
 
-void AlertManager::ProcessAlertData(AlertRecorder& recorder)
+void AlertManager::ProcessAlertData(const AlertData& data)
 {
-    auto& alertQueue{recorder.GetAlertQueue()};
-    while(!alertQueue.empty())
+    for(auto& alertType : alerts)
     {
-        auto alert{std::move(alertQueue[0])};
-        alertQueue.pop_front();
-        for(auto& alertType : alerts)
-        {
-            alertType->EmitMaintenanceAlert(alert);
-        }
+        alertType->CheckAndForwardMaintenanceAlert(data);
     }
 }

@@ -6,7 +6,7 @@ has experienced
 */
 #include "CMS/checking_strategy/MaintenancePriority.h"
 #include "CMS/components/ComponentMaterialData.h"
-#include "../event_recorder/EventRecorder.h"
+#include "../recorders/EventMediator.h"
 #include "StressLevel.h"
 #include <memory>
 #include "../alerts/AlertData.h"

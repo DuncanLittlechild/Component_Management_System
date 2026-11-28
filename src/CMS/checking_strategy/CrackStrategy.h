@@ -8,7 +8,7 @@ Stores data about all cracks.
 #include "../alerts/AlertData.h"
 #include "CMS/checking_strategy/CheckingStrategy.h"
 #include "CMS/checking_strategy/MaintenancePriority.h"
-#include "../event_recorder/EventRecorder.h"
+#include "../recorders/EventMediator.h"
 #include "Crack.h"
 
 // Crack size/critical crack size needed for alerts at specific 

@@ -6,7 +6,8 @@
 class Alert {
 public:
     virtual ~Alert() = default;
-    virtual void EmitMaintenanceAlert(const AlertData&) = 0;
+    virtual void ForwardMaintenanceAlert(const AlertData&) = 0;
+    void CheckAndForwardMaintenanceAlert(const AlertData& data) {if(ShouldEmit(data)) ForwardMaintenanceAlert(data); }
 
 #if PRODUCTION_BUILD == 0
     bool alertSent {false};

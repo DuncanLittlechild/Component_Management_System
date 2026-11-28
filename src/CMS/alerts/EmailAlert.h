@@ -5,7 +5,8 @@
 #include "AlertData.h"
 class EmailAlert : public Alert {
 public:
-    void EmitMaintenanceAlert(const AlertData&) override;
+    void ForwardMaintenanceAlert(const AlertData&) override;
+    
 private:
     bool ShouldEmit(const AlertData&) override;
 };

@@ -8,7 +8,8 @@
 #include "CMS/components/ComponentID.h"
 #include "checking_strategy/CrackStrategy.h"
 #include "checking_strategy/StressStrategy.h"
-#include "event_recorder/MaintenanceRecorder.h"
+#include "recorders/MaintenanceEventMediator.h"
+#include "recorders/MaintenanceAlertMediator.h"
 #include "alerts/AlertManager.h"
 #include "CMS/components/FuelPumpComponentData.h"
 #include "CMS/components/LandingGearComponentData.h"
@@ -17,41 +18,50 @@ class ComponentMonitor {
 public:
     ComponentMonitor()
         : alertManager{AlertManager::Factory()}
-        , alertRecorder{std::make_unique<AlertRecorder>()}
     {
+        auto aMediator{std::make_unique<MaintenanceAlertMediator>()};
+        aMediator->SetAlertManager(alertManager.get());
+        alertMediator = std::move(aMediator);
+
         auto fuelPump {std::make_unique<FuelPump::Data>()};
-        auto fuelPumpRecorder {std::make_unique<MaintenanceRecorder>()};
+        auto fuelPumpMediator {std::make_unique<MaintenanceEventMediator>()};
         auto fuelPumpStrategy {std::make_unique<CrackStrategy>()};
 
-        fuelPump->PopulateCheckingStrategy(fuelPumpStrategy.get());
-        fuelPump->SetEventRecorder(fuelPumpRecorder.get());
-        fuelPumpRecorder->SetCheckingStrategy(fuelPumpStrategy.get());
-        fuelPumpStrategy->SetAlertRecorder(alertRecorder.get());
+        fuelPumpStrategy->PopulateMaterialDataFields(*fuelPump->GetMaterialData());
+        fuelPump->SetEventMediator(fuelPumpMediator.get());
+        fuelPumpMediator->SetCheckingStrategy(fuelPumpStrategy.get());
+        fuelPumpStrategy->SetAlertMediator(alertMediator.get());
 
         components.push_back(std::move(fuelPump));
-        eventRecorders.push_back(std::move(fuelPumpRecorder));
+        eventMediators.push_back(std::move(fuelPumpMediator));
         checkingStrategies.push_back(std::move(fuelPumpStrategy));
 
         auto landingGear {std::make_unique<LandingGear::Data>()};
-        auto landingGearRecorder {std::make_unique<MaintenanceRecorder>()};
+        auto landingGearMediator {std::make_unique<MaintenanceEventMediator>()};
         auto landingGearStrategy {std::make_unique<StressStrategy>()};
 
-        landingGear->PopulateCheckingStrategy(landingGearStrategy.get());
-        landingGear->SetEventRecorder(landingGearRecorder.get());
-        landingGearRecorder->SetCheckingStrategy(landingGearStrategy.get());
-        landingGearStrategy->SetAlertRecorder(alertRecorder.get());
+        landingGearStrategy->PopulateMaterialDataFields(*landingGear->GetMaterialData());
+        landingGear->SetEventMediator(landingGearMediator.get());
+        landingGearMediator->SetCheckingStrategy(landingGearStrategy.get());
+        landingGearStrategy->SetAlertMediator(alertMediator.get());
 
         components.push_back(std::move(landingGear));
-        eventRecorders.push_back(std::move(landingGearRecorder));
+        eventMediators.push_back(std::move(landingGearMediator));
         checkingStrategies.push_back(std::move(landingGearStrategy));
     }
 
     void Update(float s);
+
+    AlertManager* GetAlertManager() { return alertManager.get(); }
+    AlertMediator* GetAlertMediator() { return alertMediator.get(); }
+    std::vector<std::unique_ptr<ComponentData>>& GetComponents() { return components; }
+    std::vector<std::unique_ptr<EventMediator>>& GetEventMediators() { return eventMediators; }
+    std::vector<std::unique_ptr<CheckingStrategy>>& GetCheckingStrategies() { return checkingStrategies; }
 private:
     std::unique_ptr<AlertManager> alertManager{};
-    std::unique_ptr<AlertRecorder> alertRecorder{};
+    std::unique_ptr<AlertMediator> alertMediator{};
     std::vector<std::unique_ptr<ComponentData>> components{};
-    std::vector<std::unique_ptr<EventRecorder>> eventRecorders{};
+    std::vector<std::unique_ptr<EventMediator>> eventMediators{};
     std::vector<std::unique_ptr<CheckingStrategy>> checkingStrategies{};
 
 };

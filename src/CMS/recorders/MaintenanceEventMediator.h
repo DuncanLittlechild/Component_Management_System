@@ -7,8 +7,8 @@ component
 */
 #include <vector>
 #include "CMS/checking_strategy/CheckingStrategy.h"
-#include "EventRecorder.h"
-class MaintenanceRecorder : public EventRecorder {
+#include "EventMediator.h"
+class MaintenanceEventMediator : public EventMediator {
 public:
     // Registers that the owning component has completed a work cycle
     void CycleComplete() override;
@@ -19,6 +19,9 @@ public:
 
     void SetCheckingStrategy(CheckingStrategy* cStrat) { checkingStrategy = cStrat; }
     CheckingStrategy* GetCheckingStrategy() { return checkingStrategy; }
+
+    float GetMinStress() { return currentCycleMinStress; }
+    float GetMaxStress() { return currentCycleMaxStress; }
 
 private:
     std::vector<StressEventData> stressEvents{};

@@ -18,7 +18,7 @@ extern "C" void onTerminationSignalReceived(int)
 int main ()
 {
     InitWindow(1280, 720, "Test");
-    SetTargetFPS(60);
+    SetTargetFPS(30);
 
     // Catch quit signals so that the program exits 
     // cleanly
@@ -37,7 +37,7 @@ int main ()
         BeginDrawing();
         ClearBackground(BLACK);
         monitor.Update(GetFrameTime());
-        DL_ImGui::DrawImGui();
+        DL_ImGui::DrawImGui(monitor);
 
         EndDrawing();
     }

@@ -1,9 +1,9 @@
-#include "MaintenanceRecorder.h"
+#include "MaintenanceEventMediator.h"
 #include "CMS/alerts/AlertManager.h"
 #include "CMS/checking_strategy/MaintenancePriority.h"
-#include "EventRecorder.h"
+#include "EventMediator.h"
 
-void MaintenanceRecorder::CycleComplete()
+void MaintenanceEventMediator::CycleComplete()
 {
     checkingStrategy->AddStressCycle({stressEvents[0].source, currentCycleMaxStress, currentCycleMinStress});
     stressEvents.clear();
@@ -11,7 +11,7 @@ void MaintenanceRecorder::CycleComplete()
     currentCycleMaxStress = 0.0;
 }
 
-void MaintenanceRecorder::AddStressEvent(const StressEventData& data)
+void MaintenanceEventMediator::AddStressEvent(const StressEventData& data)
 {
     stressEvents.push_back(data);
     if(data.stress < currentCycleMinStress)
