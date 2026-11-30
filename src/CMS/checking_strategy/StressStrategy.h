@@ -8,8 +8,6 @@ has experienced
 #include "CMS/components/ComponentMaterialData.h"
 #include "../recorders/EventMediator.h"
 #include "StressLevel.h"
-#include <memory>
-#include "../alerts/AlertData.h"
 #include "CMS/checking_strategy/CheckingStrategy.h"
 
 

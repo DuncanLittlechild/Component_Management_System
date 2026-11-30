@@ -1,7 +1,6 @@
 #ifndef DL_COMPONENT_MANAGEMENT_SYSTEM_FUELPUMPCOMPONENTDATA_H
 #define DL_COMPONENT_MANAGEMENT_SYSTEM_FUELPUMPCOMPONENTDATA_H
 
-#include "../checking_strategy/StressLevel.h"
 #include "ComponentData.h"
 #include "CMS/components/ComponentMaterialData.h"
 // TODO: change these to more accurately model the actual fuel pump
